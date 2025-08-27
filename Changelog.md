@@ -263,7 +263,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 
 ## Security
 
-For security vulnerabilities, please email security@example.com instead of using the issue tracker.
+For security vulnerabilities, please email contact@benmacha.tn instead of using the issue tracker.
 
 ## License
 

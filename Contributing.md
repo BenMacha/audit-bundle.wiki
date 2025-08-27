@@ -81,7 +81,7 @@ First off, thank you for considering contributing to the Symfony Audit Bundle! I
 
 ## Code of Conduct
 
-This project and everyone participating in it is governed by our Code of Conduct. By participating, you are expected to uphold this code. Please report unacceptable behavior to [conduct@example.com](mailto:conduct@example.com).
+This project and everyone participating in it is governed by our Code of Conduct. By participating, you are expected to uphold this code. Please report unacceptable behavior to [contact@benmacha.tn](mailto:contact@benmacha.tn).
 
 ### Our Pledge
 
@@ -519,7 +519,7 @@ When making changes that affect:
 
 - **GitHub Discussions** - For questions and general discussion
 - **GitHub Issues** - For bug reports and feature requests
-- **Email** - For security issues: security@example.com
+- **Email** - For security issues: contact@benmacha.tn
 
 ### Communication Guidelines
 
