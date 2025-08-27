@@ -15,9 +15,12 @@
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
+  * [With Symfony Flex (Recommended)](#with-symfony-flex-recommended)
+  * [Manual Installation](#manual-installation)
   * [Step 1: Install the Bundle](#step-1-install-the-bundle)
   * [Step 2: Enable the Bundle](#step-2-enable-the-bundle)
   * [Step 3: Configure the Bundle](#step-3-configure-the-bundle)
+  * [Environment Variables](#environment-variables)
   * [Step 4: Update Database Schema](#step-4-update-database-schema)
   * [Step 5: Configure Routes (Optional)](#step-5-configure-routes-optional)
 - [Quick Start](#quick-start)
@@ -81,6 +84,35 @@
 
 ## Installation
 
+### With Symfony Flex (Recommended)
+
+```bash
+composer require benmacha/audit-bundle
+```
+
+Symfony Flex will automatically:
+- Register the bundle in `config/bundles.php`
+- Create default configuration in `config/packages/audit.yaml`
+- Set up routing in `config/routes/audit.yaml`
+- Configure services for auto-wiring
+
+### Manual Installation
+
+If you're not using Symfony Flex:
+
+```bash
+composer require benmacha/audit-bundle
+```
+
+Then manually register the bundle in `config/bundles.php`:
+
+```php
+return [
+    // ...
+    BenMacha\AuditBundle\AuditBundle::class => ['all' => true],
+];
+```
+
 ### Step 1: Install the Bundle
 
 ```bash
@@ -101,6 +133,69 @@ return [
 ```
 
 ### Step 3: Configure the Bundle
+
+With Symfony Flex, the configuration file `config/packages/audit.yaml` is automatically created with sensible defaults:
+
+```yaml
+audit:
+    # Enable/disable the audit system
+    enabled: '%env(bool:AUDIT_ENABLED)%'
+    
+    # Storage configuration
+    storage:
+        driver: '%env(AUDIT_STORAGE_DRIVER)%'
+        
+    # Logging configuration
+    logging:
+        level: '%env(AUDIT_LOG_LEVEL)%'
+        
+    # Default audit configuration
+    entities:
+        # Auto-discover entities with Auditable attribute
+        auto_discover: true
+        
+        # Default settings for audited entities
+        defaults:
+            track_created_at: true
+            track_updated_at: true
+            track_deleted_at: true
+            store_old_values: true
+            store_new_values: true
+            
+    # Web interface configuration
+    web_interface:
+        enabled: true
+        route_prefix: '/audit'
+        
+    # API configuration
+    api:
+        enabled: true
+        route_prefix: '/api/audit'
+        
+    # Security configuration
+    security:
+        # Roles required to access audit features
+        view_role: 'ROLE_ADMIN'
+        manage_role: 'ROLE_SUPER_ADMIN'
+        rollback_role: 'ROLE_SUPER_ADMIN'
+        
+    # Performance settings
+    performance:
+        batch_size: 100
+        cache_enabled: true
+        cache_ttl: 3600
+```
+
+### Environment Variables
+
+Add these environment variables to your `.env` file:
+
+```env
+# Audit Bundle Configuration
+AUDIT_ENABLED=true
+AUDIT_STORAGE_DRIVER=doctrine
+AUDIT_LOG_LEVEL=info
+```
 
 Create `config/packages/audit.yaml`:
 
